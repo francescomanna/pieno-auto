@@ -63,7 +63,7 @@ footer{text-align:center;color:#71849a;font-size:10px;line-height:1.55;padding:9
 #fuel option {
   color: white;
 }
- #levelSelect {
+  #levelSelect {
   color: #71839a;
 }
 
@@ -73,6 +73,10 @@ footer{text-align:center;color:#71849a;font-size:10px;line-height:1.55;padding:9
 
 #levelSelect option {
   color: white;
+}
+
+#levelSelected option:disabled {
+ display: none
 }
  #fuel {
   color: #71839a;
@@ -127,7 +131,7 @@ footer{text-align:center;color:#71849a;font-size:10px;line-height:1.55;padding:9
   <div class="field"><label id="capacityLabel" for="capacity">Capienza serbatoio (L)</label><input id="capacity" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="Es. 40"></div>
   <div class="field"><label for="levelSelect">Livello attuale</label>
 <select id="levelSelect" required>
-  <option value="" selected disabled hidden>Es. 3/4</option>
+  <option value="" selected disabled>Seleziona il livello</option>
   <option value="0">Riserva / quasi vuoto</option>
   <option value="12.5">1/8</option>
   <option value="25">1/4</option>
