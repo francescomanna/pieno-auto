@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pieno Auto">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Pieno Auto</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--surface:#121e30;--surface2:#19283d;--line:#2a3b53;--muted:#9aabc1;--text:#f4f7fb;--accent:#65ddb0;--accent2:#35b88b;--warn:#f3c878}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203d56 0%,var(--bg) 48%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:24px 0 30px}
+header{display:flex;align-items:center;gap:13px;margin:4px 2px 22px}
+.logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#173e3b,#102c35);border:1px solid #2d6d5b;display:grid;place-items:center;box-shadow:0 8px 26px #0005}
+.logo svg{width:29px;height:29px}
+h1{font-size:24px;letter-spacing:-.6px;margin:0 0 3px}
+.sub{font-size:13px;color:var(--muted);margin:0}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--accent);margin-bottom:5px}
+.card{background:linear-gradient(145deg,#16253a,#111d2e);border:1px solid var(--line);border-radius:19px;padding:17px;margin:13px 0;box-shadow:0 9px 26px #0002}
+.section-head{display:flex;align-items:center;gap:9px;margin-bottom:15px}
+.step{width:25px;height:25px;border-radius:9px;background:#1d443e;color:var(--accent);font-size:12px;font-weight:800;display:grid;place-items:center}
+h2{font-size:15px;margin:0;font-weight:750}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{min-width:0;margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:12px;font-weight:650;color:#dce5ef;margin:0 0 7px}
+input,select{width:100%;min-width:0;background:#0d1828;color:var(--text);border:1px solid #354963;border-radius:11px;padding:13px 12px;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #65ddb01a}
+input::placeholder{color:#71839a}
+.hint{font-size:11px;line-height:1.45;color:var(--muted);margin:7px 1px 0}
+.level-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.level-number{font-size:20px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;height:7px;padding:0;border:0;border-radius:20px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent) var(--progress,50%),#34465c var(--progress,50%),#34465c 100%);margin:7px 0 5px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:23px;height:23px;border-radius:50%;background:#eafff6;border:5px solid var(--accent2);box-shadow:0 2px 9px #0008}
+.level-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.action{width:100%;border:0;border-radius:13px;padding:15px 16px;font-size:15px;font-weight:800;background:linear-gradient(100deg,#74e5bb,#48c99a);color:#08241b;margin-top:8px;box-shadow:0 7px 18px #42c89a25}
+.action:active{transform:scale(.99)}
+.result{background:linear-gradient(145deg,#123b37,#112b32);border:1px solid #286454;text-align:center;padding:21px 16px}
+.result-label{font-size:12px;color:#b9d8ce;font-weight:650}
+.amount{font-size:43px;letter-spacing:-1.6px;font-weight:850;color:#83f0c4;margin:8px 0 5px;font-variant-numeric:tabular-nums}
+.result-sub{font-size:12px;color:#c0d8d1;line-height:1.5}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}
+.metric{background:#0d2928;border:1px solid #275147;border-radius:12px;padding:11px}
+.metric b{display:block;font-size:16px;margin-bottom:3px}
+.metric span{font-size:10px;color:#a8c8bd}
+.status{font-size:11px;line-height:1.45;color:#d8e6e1;background:#172e32;border:1px solid #31534f;border-radius:10px;padding:10px;margin-top:11px}
+.hidden{display:none!important}
+footer{text-align:center;color:#71849a;font-size:10px;line-height:1.55;padding:9px 15px}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.amount{font-size:38px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#75e8bd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4.8A1.8 1.8 0 0 1 5.8 3h7.4A1.8 1.8 0 0 1 15 4.8V21"/><path d="M3 21h14M7 7h6v5H7zM15 7h2l3 3v7a2 2 0 0 1-4 0v-4"/><path d="M18 10h2"/></svg></div>
+ <div><div class="eyebrow">CALCOLATORE RIFORNIMENTO</div><h1>Pieno Auto</h1><p class="sub">Calcola quanto spendere per il prossimo rifornimento.</p></div>
+</header>
+
+<section class="card">
+ <div class="section-head"><span class="step">01</span><h2>La tua auto</h2></div>
+ <div class="grid">
+  <div class="field"><label for="brand">Marca</label><input id="brand" list="brands" placeholder="Es. Volkswagen"><datalist id="brands"><option>Volkswagen</option><option>Toyota</option><option>Fiat</option><option>Ford</option><option>Renault</option><option>Peugeot</option><option>Opel</option><option>BMW</option><option>Mercedes-Benz</option><option>Audi</option><option>Hyundai</option><option>Kia</option><option>Citroën</option><option>Škoda</option><option>SEAT</option><option>Dacia</option><option>Jeep</option><option>Nissan</option><option>Honda</option><option>Volvo</option><option>Tesla</option></datalist></div>
+  <div class="field"><label for="model">Modello</label><input id="model" placeholder="Es. Polo"></div>
+  <div class="field"><label for="year">Anno</label><input id="year" type="number" inputmode="numeric" placeholder="Es. 2017"></div>
+  <div class="field"><label for="engine">Motorizzazione</label><input id="engine" placeholder="Es. 1.0 MPI 75 CV"></div>
+ </div>
+ <div class="field"><label for="fuel">Tipo di motore / energia</label><select id="fuel">
+  <option value="benzina">Benzina</option><option value="diesel">Diesel</option><option value="gpl">GPL</option><option value="metano">Metano (CNG)</option><option value="ibrida-benzina">Full hybrid benzina</option><option value="ibrida-diesel">Full hybrid diesel</option><option value="mild-benzina">Mild hybrid benzina</option><option value="mild-diesel">Mild hybrid diesel</option><option value="plugin-benzina">Plug-in hybrid benzina</option><option value="plugin-diesel">Plug-in hybrid diesel</option><option value="elettrica">Elettrica</option><option value="idrogeno">Idrogeno</option><option value="altro">Altro</option>
+ </select></div>
+ <p class="hint">Per individuare la capienza corretta servono anche modello e motorizzazione: la sola marca non è sufficiente.</p>
+</section>
+
+<section class="card">
+ <div class="section-head"><span class="step">02</span><h2>Capienza e livello attuale</h2></div>
+ <div class="grid">
+  <div class="field"><label id="capacityLabel" for="capacity">Capienza serbatoio (L)</label><input id="capacity" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="Es. 40"></div>
+  <div class="field"><label for="levelSelect">Livello attuale</label><select id="levelSelect"><option value="0">Riserva / quasi vuoto</option><option value="12.5">1/8</option><option value="25">1/4</option><option value="37.5">3/8</option><option value="50" selected>Metà</option><option value="62.5">5/8</option><option value="75">3/4</option><option value="87.5">Quasi pieno</option><option value="100">Pieno</option></select></div>
+ </div>
+ <div class="level-top"><label for="levelRange" style="margin:0">Regola il livello con precisione</label><span class="level-number" id="levelValue">50%</span></div>
+ <input id="levelRange" type="range" min="0" max="100" step="1" value="50" style="--progress:50%">
+ <div class="level-labels"><span>Vuoto</span><span>Metà</span><span>Pieno</span></div>
+ <p class="hint">Le tacche del cruscotto sono indicative. Seleziona il livello più vicino o usa il cursore.</p>
+</section>
+
+<section class="card">
+ <div class="section-head"><span class="step">03</span><h2>Prezzo energia / carburante</h2></div>
+ <div class="grid">
+  <div class="field"><label id="priceLabel" for="price">Prezzo al litro (€)</label><input id="price" type="number" inputmode="decimal" min="0.001" step="0.001" placeholder="Es. 1,86"></div>
+  <div class="field"><label>Unità di misura</label><input id="unit" value="€/litro" readonly></div>
+ </div>
+ <p class="hint" id="priceHint">Inserisci il prezzo esposto al distributore, in euro per litro.</p>
+</section>
+
+<button class="action" id="calculate">CALCOLA IL RIFORNIMENTO</button>
+
+<section class="card result" aria-live="polite">
+ <div class="result-label">IMPORTO STIMATO PER ARRIVARE AL PIENO</div>
+ <div class="amount" id="amount">— €</div>
+ <div class="result-sub" id="resultText">Inserisci capienza, livello attuale e prezzo, poi calcola.</div>
+ <div class="result-grid">
+  <div class="metric"><b id="quantity">—</b><span>Quantità da aggiungere</span></div>
+  <div class="metric"><b id="remaining">—</b><span>Capienza mancante</span></div>
+ </div>
+ <div class="status hidden" id="vehicleStatus"></div>
+</section>
+
+<footer>Pieno Auto fornisce una stima. La capacità varia in base alla versione del veicolo; verifica sempre il dato sul manuale o sulla documentazione del costruttore. Per le auto elettriche il calcolo è in kWh, per il metano/idrogeno in kg e per i carburanti liquidi in litri.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fuel=$('fuel'), cap=$('capacity'), price=$('price'), range=$('levelRange'), levelSel=$('levelSelect');
+const cfg={
+ 'benzina':{unit:'L',price:'litro',name:'benzina'},
+ 'diesel':{unit:'L',price:'litro',name:'diesel'},
+ 'gpl':{unit:'L',price:'litro',name:'GPL'},
+ 'metano':{unit:'kg',price:'kg',name:'metano'},
+ 'ibrida-benzina':{unit:'L',price:'litro',name:'benzina (full hybrid)'},
+ 'ibrida-diesel':{unit:'L',price:'litro',name:'diesel (full hybrid)'},
+ 'mild-benzina':{unit:'L',price:'litro',name:'benzina (mild hybrid)'},
+ 'mild-diesel':{unit:'L',price:'litro',name:'diesel (mild hybrid)'},
+ 'plugin-benzina':{unit:'L',price:'litro',name:'benzina (plug-in hybrid)'},
+ 'plugin-diesel':{unit:'L',price:'litro',name:'diesel (plug-in hybrid)'},
+ 'elettrica':{unit:'kWh',price:'kWh',name:'energia elettrica'},
+ 'idrogeno':{unit:'kg',price:'kg',name:'idrogeno'},
+ 'altro':{unit:'unità',price:'unità',name:'energia/carburante'}
+};
+function updateFuel(){
+ const c=cfg[fuel.value];
+ $('capacityLabel').textContent=c.unit==='L'?'Capienza serbatoio (L)':c.unit==='kWh'?'Capacità batteria (kWh)':c.unit==='kg'?'Capacità serbatoio (kg)':'Capacità (unità)';
+ $('priceLabel').textContent='Prezzo per '+(c.price==='litro'?'litro':c.price==='kWh'?'kWh':c.price);
+ $('unit').value=c.price==='litro'?'€/litro':c.price==='kWh'?'€/kWh':`€/${c.price}`;
+ $('priceHint').textContent=`Inserisci il prezzo in euro per ${c.price}. Per un'ibrida plug-in il calcolo qui considera il rifornimento del carburante, non la ricarica della batteria.`;
+ $('quantity').textContent='—'; $('remaining').textContent='—'; $('amount').textContent='— €';
+}
+fuel.addEventListener('change',updateFuel);
+function setLevel(v){v=Math.max(0,Math.min(100,Number(v)||0));range.value=v;levelSel.value=String(v);$('levelValue').textContent=Math.round(v)+'%';range.style.setProperty('--progress',v+'%')}
+range.addEventListener('input',()=>{levelSel.value='';$('levelValue').textContent=range.value+'%';range.style.setProperty('--progress',range.value+'%')});
+levelSel.addEventListener('change',()=>setLevel(levelSel.value));
+$('calculate').addEventListener('click',()=>{
+ const c=parseFloat(cap.value.replace(',','.')), p=parseFloat(price.value.replace(',','.')), pct=Number(range.value), f=cfg[fuel.value];
+ if(!Number.isFinite(c)||c<=0||!Number.isFinite(p)||p<=0){$('amount').textContent='Dati mancanti';$('resultText').textContent='Inserisci una capacità e un prezzo validi, maggiori di zero.';return}
+ const qty=c*(1-pct/100), cost=qty*p;
+ const fmt=n=>n.toLocaleString('it-IT',{maximumFractionDigits:2});
+ $('amount').textContent=cost.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+ $('quantity').textContent=fmt(qty)+' '+f.unit;
+ $('remaining').textContent=fmt(qty)+' '+f.unit;
+ $('resultText').textContent=`Per portare al 100% il serbatoio/batteria di ${$('brand').value.trim()} ${$('model').value.trim()}, servono circa ${fmt(qty)} ${f.unit} di ${f.name}.`;
+});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+updateFuel();setLevel(50);
+</script>
+</body>
+</html>
