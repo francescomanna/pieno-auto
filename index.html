@@ -101,7 +101,7 @@ footer{text-align:center;color:#71849a;font-size:10px;line-height:1.55;padding:9
  <div class="section-head"><span class="step">02</span><h2>Capienza e livello attuale</h2></div>
  <div class="grid">
   <div class="field"><label id="capacityLabel" for="capacity">Capienza serbatoio (L)</label><input id="capacity" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="Es. 40"></div>
-  <div class="field"><label for="levelSelect">Livello attuale</label><select id="levelSelect"><option value="0">Riserva / quasi vuoto</option><option value="12.5">1/8</option><option value="25">1/4</option><option value="37.5">3/8</option><option value="50" selected>Metà</option><option value="62.5">5/8</option><option value="75">3/4</option><option value="87.5">Quasi pieno</option><option value="100">Pieno</option></select></div>
+  <div class="field"><label for="levelSelect">Livello attuale</label><select id="levelSelect"><option value="" selected disabled hidden>Seleziona il livello</option><option value="0">Riserva / quasi vuoto</option><option value="12.5">1/8</option><option value="25">1/4</option><option value="37.5">3/8</option><option value="50" selected>Metà</option><option value="62.5">5/8</option><option value="75">3/4</option><option value="87.5">Quasi pieno</option><option value="100">Pieno</option></select></div>
  </div>
  <div class="level-top"><label for="levelRange" style="margin:0">Regola il livello con precisione</label><span class="level-number" id="levelValue">50%</span></div>
  <input id="levelRange" type="range" min="0" max="100" step="1" value="50" style="--progress:50%">
