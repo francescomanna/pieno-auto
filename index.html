@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="it">
 <head>
@@ -26,9 +25,7 @@
   --warn: #f3c878;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -64,10 +61,7 @@ header {
   flex-shrink: 0;
 }
 
-.logo svg {
-  width: 29px;
-  height: 29px;
-}
+.logo svg { width: 29px; height: 29px; }
 
 h1 {
   font-size: 24px;
@@ -129,14 +123,8 @@ h2 {
   gap: 11px;
 }
 
-.field {
-  min-width: 0;
-  margin-bottom: 12px;
-}
-
-.field:last-child {
-  margin-bottom: 0;
-}
+.field { min-width: 0; margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
 
 label {
   display: block;
@@ -146,8 +134,7 @@ label {
   margin: 0 0 7px;
 }
 
-input,
-select {
+input, select {
   width: 100%;
   min-width: 0;
   background: #0d1828;
@@ -160,21 +147,14 @@ select {
   font-family: inherit;
 }
 
-input:focus,
-select:focus {
+input:focus, select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px #65ddb01a;
 }
 
-input::placeholder {
-  color: #71839a;
-  opacity: 1;
-}
+input::placeholder { color: #71839a; opacity: 1; }
 
-.select-wrap {
-  position: relative;
-  width: 100%;
-}
+.select-wrap { position: relative; width: 100%; }
 
 select {
   appearance: none;
@@ -183,19 +163,16 @@ select {
   cursor: pointer;
 }
 
-/* Menu senza selezione: il placeholder esterno resta visibile */
 select.is-empty {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
 }
 
-/* Valore selezionato */
 select:not(.is-empty) {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
 
-/* Opzioni effettive del menu */
 select option {
   color: #ffffff !important;
   background-color: #121e30 !important;
@@ -212,9 +189,7 @@ select option {
   z-index: 2;
 }
 
-.select-placeholder.hidden {
-  display: none !important;
-}
+.select-placeholder.hidden { display: none !important; }
 
 .select-wrap::after {
   content: "⌄";
@@ -297,9 +272,7 @@ input[type=range]::-webkit-slider-thumb {
   cursor: pointer;
 }
 
-.action:active {
-  transform: scale(.99);
-}
+.action:active { transform: scale(.99); }
 
 .result {
   background: linear-gradient(145deg, #123b37, #112b32);
@@ -349,10 +322,7 @@ input[type=range]::-webkit-slider-thumb {
   margin-bottom: 3px;
 }
 
-.metric span {
-  font-size: 10px;
-  color: #a8c8bd;
-}
+.metric span { font-size: 10px; color: #a8c8bd; }
 
 .status {
   font-size: 11px;
@@ -365,9 +335,28 @@ input[type=range]::-webkit-slider-thumb {
   margin-top: 11px;
 }
 
-.hidden {
-  display: none !important;
+.result-divider {
+  height: 1px;
+  background: #286454;
+  margin: 20px 0;
 }
+
+.trip-title {
+  color: #b9d8ce;
+  font-size: 12px;
+  font-weight: 750;
+  margin-bottom: 9px;
+}
+
+.trip-amount {
+  font-size: 32px;
+  font-weight: 850;
+  color: #83f0c4;
+  margin: 7px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden { display: none !important; }
 
 footer {
   text-align: center;
@@ -378,13 +367,8 @@ footer {
 }
 
 @media(max-width:370px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .amount {
-    font-size: 38px;
-  }
+  .grid { grid-template-columns: 1fr; }
+  .amount { font-size: 38px; }
 }
 </style>
 </head>
@@ -460,10 +444,8 @@ footer {
 
   <div class="field">
     <label for="fuel">Tipo di motore / energia</label>
-
     <div class="select-wrap">
       <span class="select-placeholder" id="fuelPlaceholder">Es. Full Hybrid</span>
-
       <select id="fuel" class="is-empty" required>
         <option value="benzina">Benzina</option>
         <option value="diesel">Diesel</option>
@@ -488,26 +470,54 @@ footer {
   </p>
 </section>
 
-<!-- SEZIONE 2: CAPACITA E LIVELLO -->
+<!-- SEZIONE 2: VIAGGIO -->
 <section class="card">
   <div class="section-head">
     <span class="step">02</span>
+    <h2>Il tuo viaggio</h2>
+  </div>
+
+  <div class="field">
+    <label for="km">Chilometri da percorrere</label>
+    <input id="km" type="text" inputmode="decimal" placeholder="Es. 150">
+  </div>
+
+  <div class="field">
+    <label for="route">Tipo di percorso</label>
+    <div class="select-wrap">
+      <span class="select-placeholder" id="routePlaceholder">Es. Città</span>
+      <select id="route" class="is-empty" required>
+        <option value="city">Città</option>
+        <option value="highway">Autostrada</option>
+        <option value="extraurban">Extraurbana</option>
+        <option value="superstrada">Superstrada</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="hint">
+    Il consumo medio viene stimato automaticamente in base
+    al modello, all'alimentazione e al tipo di percorso.
+  </p>
+</section>
+
+<!-- SEZIONE 3: CAPACITA E LIVELLO -->
+<section class="card">
+  <div class="section-head">
+    <span class="step">03</span>
     <h2>Capienza e livello attuale</h2>
   </div>
 
   <div class="grid">
     <div class="field">
       <label id="capacityLabel" for="capacity">Capienza serbatoio (L)</label>
-      <input id="capacity" type="text" inputmode="decimal"
-        placeholder="Es. 40">
+      <input id="capacity" type="text" inputmode="decimal" placeholder="Es. 40">
     </div>
 
     <div class="field">
       <label for="levelSelect">Livello attuale</label>
-
       <div class="select-wrap">
         <span class="select-placeholder" id="levelPlaceholder">Es. 3/4</span>
-
         <select id="levelSelect" class="is-empty" required>
           <option value="0">Riserva / quasi vuoto</option>
           <option value="12.5">1/8</option>
@@ -524,15 +534,11 @@ footer {
   </div>
 
   <div class="level-top">
-    <label for="levelRange" style="margin:0">
-      Regola il livello con precisione
-    </label>
+    <label for="levelRange" style="margin:0">Regola il livello con precisione</label>
     <span class="level-number" id="levelValue">—</span>
   </div>
 
-  <input id="levelRange" type="range"
-    min="0" max="100" step="1" value="50"
-    style="--progress:50%">
+  <input id="levelRange" type="range" min="0" max="100" step="1" value="50" style="--progress:50%">
 
   <div class="level-labels">
     <span>Vuoto</span>
@@ -546,18 +552,17 @@ footer {
   </p>
 </section>
 
-<!-- SEZIONE 3: PREZZO -->
+<!-- SEZIONE 4: PREZZO -->
 <section class="card">
   <div class="section-head">
-    <span class="step">03</span>
+    <span class="step">04</span>
     <h2>Prezzo energia / carburante</h2>
   </div>
 
   <div class="grid">
     <div class="field">
       <label id="priceLabel" for="price">Prezzo al litro (€)</label>
-      <input id="price" type="text" inputmode="decimal"
-        placeholder="Es. 1,86">
+      <input id="price" type="text" inputmode="decimal" placeholder="Es. 1,86">
     </div>
 
     <div class="field">
@@ -566,40 +571,53 @@ footer {
     </div>
   </div>
 
-  <p class="hint" id="priceHint">
-    Inserisci il prezzo esposto al distributore.
-  </p>
+  <p class="hint" id="priceHint">Inserisci il prezzo esposto al distributore.</p>
 </section>
 
-<button class="action" id="calculate" type="button">
-  CALCOLA IL RIFORNIMENTO
-</button>
+<button class="action" id="calculate" type="button">CALCOLA TUTTO</button>
 
-<!-- RISULTATO -->
+<!-- RISULTATO UNICO -->
 <section class="card result" aria-live="polite">
-  <div class="result-label">
-    IMPORTO STIMATO PER ARRIVARE AL PIENO
-  </div>
-
+  <div class="result-label">IMPORTO STIMATO PER ARRIVARE AL PIENO</div>
   <div class="amount" id="amount">— €</div>
-
-  <div class="result-sub" id="resultText">
-    Inserisci capienza, livello attuale e prezzo, poi calcola.
-  </div>
+  <div class="result-sub" id="resultText">Inserisci i dati e premi Calcola tutto.</div>
 
   <div class="result-grid">
     <div class="metric">
       <b id="quantity">—</b>
       <span>Quantità da aggiungere</span>
     </div>
-
     <div class="metric">
       <b id="remaining">—</b>
       <span>Capienza mancante</span>
     </div>
   </div>
 
+  <div class="result-divider"></div>
+  <div class="trip-title">COSTO STIMATO DEL VIAGGIO</div>
+  <div class="trip-amount" id="tripAmount">— €</div>
+
+  <div class="result-grid">
+    <div class="metric">
+      <b id="tripKm">—</b>
+      <span>Distanza da percorrere</span>
+    </div>
+    <div class="metric">
+      <b id="tripConsumption">—</b>
+      <span>Consumo medio stimato</span>
+    </div>
+    <div class="metric">
+      <b id="tripQuantity">—</b>
+      <span>Carburante / energia necessaria</span>
+    </div>
+    <div class="metric">
+      <b id="tripRoute">—</b>
+      <span>Tipo di percorso</span>
+    </div>
+  </div>
+
   <div class="status hidden" id="vehicleStatus"></div>
+  <div class="status hidden" id="tripStatus"></div>
 </section>
 
 <footer>
@@ -620,100 +638,46 @@ const cap = $("capacity");
 const price = $("price");
 const range = $("levelRange");
 const levelSel = $("levelSelect");
+const route = $("route");
 
 let levelChosen = false;
 
 const cfg = {
-  benzina: {
-    unit: "L",
-    price: "litro",
-    name: "benzina"
-  },
-  diesel: {
-    unit: "L",
-    price: "litro",
-    name: "diesel"
-  },
-  gpl: {
-    unit: "L",
-    price: "litro",
-    name: "GPL"
-  },
-  metano: {
-    unit: "kg",
-    price: "kg",
-    name: "metano"
-  },
-  "ibrida-benzina": {
-    unit: "L",
-    price: "litro",
-    name: "benzina (full hybrid)"
-  },
-  "ibrida-diesel": {
-    unit: "L",
-    price: "litro",
-    name: "diesel (full hybrid)"
-  },
-  "mild-benzina": {
-    unit: "L",
-    price: "litro",
-    name: "benzina (mild hybrid)"
-  },
-  "mild-diesel": {
-    unit: "L",
-    price: "litro",
-    name: "diesel (mild hybrid)"
-  },
-  "plugin-benzina": {
-    unit: "L",
-    price: "litro",
-    name: "benzina (plug-in hybrid)"
-  },
-  "plugin-diesel": {
-    unit: "L",
-    price: "litro",
-    name: "diesel (plug-in hybrid)"
-  },
-  elettrica: {
-    unit: "kWh",
-    price: "kWh",
-    name: "energia elettrica"
-  },
-  idrogeno: {
-    unit: "kg",
-    price: "kg",
-    name: "idrogeno"
-  },
-  altro: {
-    unit: "unità",
-    price: "unità",
-    name: "energia/carburante"
-  }
+  benzina: { unit: "L", price: "litro", name: "benzina" },
+  diesel: { unit: "L", price: "litro", name: "diesel" },
+  gpl: { unit: "L", price: "litro", name: "GPL" },
+  metano: { unit: "kg", price: "kg", name: "metano" },
+  "ibrida-benzina": { unit: "L", price: "litro", name: "benzina (full hybrid)" },
+  "ibrida-diesel": { unit: "L", price: "litro", name: "diesel (full hybrid)" },
+  "mild-benzina": { unit: "L", price: "litro", name: "benzina (mild hybrid)" },
+  "mild-diesel": { unit: "L", price: "litro", name: "diesel (mild hybrid)" },
+  "plugin-benzina": { unit: "L", price: "litro", name: "benzina (plug-in hybrid)" },
+  "plugin-diesel": { unit: "L", price: "litro", name: "diesel (plug-in hybrid)" },
+  elettrica: { unit: "kWh", price: "kWh", name: "energia elettrica" },
+  idrogeno: { unit: "kg", price: "kg", name: "idrogeno" },
+  altro: { unit: "unità", price: "unità", name: "energia/carburante" }
 };
 
 function parseItalianNumber(value) {
-  if (typeof value !== "string") {
-    value = String(value ?? "");
-  }
-
+  if (typeof value !== "string") value = String(value ?? "");
   const normalized = value.trim().replace(",", ".");
-
-  if (normalized === "") {
-    return NaN;
-  }
-
+  if (normalized === "") return NaN;
   return Number(normalized);
 }
 
 function formatNumber(number) {
+  return number.toLocaleString("it-IT", { maximumFractionDigits: 2 });
+}
+
+function money(number) {
   return number.toLocaleString("it-IT", {
-    maximumFractionDigits: 2
+    style: "currency",
+    currency: "EUR"
   });
 }
 
 function updatePlaceholder(select, placeholder) {
   const empty = select.value === "";
-
   select.classList.toggle("is-empty", empty);
   placeholder.classList.toggle("hidden", !empty);
 }
@@ -741,9 +705,7 @@ function updateFuel() {
     $("capacityLabel").textContent = "Capacità (unità)";
   }
 
-  $("priceLabel").textContent =
-    "Prezzo per " + c.price + " (€)";
-
+  $("priceLabel").textContent = "Prezzo per " + c.price + " (€)";
   $("unit").value = "€/" + c.price;
 
   if (selected.startsWith("plugin-")) {
@@ -761,11 +723,14 @@ function resetResult() {
   $("amount").textContent = "— €";
   $("quantity").textContent = "—";
   $("remaining").textContent = "—";
-
-  $("resultText").textContent =
-    "Inserisci capienza, livello attuale e prezzo, poi calcola.";
-
+  $("tripAmount").textContent = "— €";
+  $("tripKm").textContent = "—";
+  $("tripConsumption").textContent = "—";
+  $("tripQuantity").textContent = "—";
+  $("tripRoute").textContent = "—";
+  $("resultText").textContent = "Inserisci i dati e premi Calcola tutto.";
   $("vehicleStatus").classList.add("hidden");
+  $("tripStatus").classList.add("hidden");
 }
 
 function updateRangeDisplay(value) {
@@ -776,7 +741,6 @@ function updateRangeDisplay(value) {
 
 function chooseLevel(value, source) {
   const number = Number(value);
-
   if (!Number.isFinite(number)) return;
 
   levelChosen = true;
@@ -802,80 +766,214 @@ range.addEventListener("input", () => {
   chooseLevel(range.value, "range");
 });
 
-$("calculate").addEventListener("click", () => {
+/* Stima indicativa del consumo per categoria di veicolo */
+function getVehicleCategory() {
+  const name = ($("brand").value + " " + $("model").value).toLowerCase();
+
+  const suvWords = [
+    "tiguan", "t-roc", "t-cross", "qashqai", "sportage",
+    "tucson", "rav4", "kuga", "3008", "5008", "captur",
+    "puma", "kona", "countryman", "x1", "x3", "q3", "q5",
+    "glc", "gla", "ateca", "arona", "formentor", "duster",
+    "tonale", "sorento"
+  ];
+
+  const largeWords = [
+    "passat", "superb", "arteon", "serie 5", "classe e",
+    "classe s", "a6", "a8", "serie 7", "model s", "model x",
+    "touareg", "santa fe"
+  ];
+
+  const smallWords = [
+    "polo", "up", "yaris", "aygo", "i10", "i20", "picanto",
+    "clio", "twingo", "500", "panda", "micra", "208", "corsa",
+    "ibiza", "fabia", "swift", "fiesta", "ypsilon", "c1", "108"
+  ];
+
+  if (suvWords.some(word => name.includes(word))) return "suv";
+  if (largeWords.some(word => name.includes(word))) return "large";
+  if (smallWords.some(word => name.includes(word))) return "small";
+
+  return "medium";
+}
+
+function getBaseConsumption() {
+  const type = fuel.value;
+  const category = getVehicleCategory();
+
+  const values = {
+    small: {
+      benzina: 5.5, diesel: 4.5, gpl: 7.0, metano: 4.5,
+      "ibrida-benzina": 4.2, "ibrida-diesel": 4.2,
+      "mild-benzina": 5.2, "mild-diesel": 4.4,
+      "plugin-benzina": 5.5, "plugin-diesel": 4.8,
+      elettrica: 15, idrogeno: 1.0
+    },
+    medium: {
+      benzina: 6.7, diesel: 5.2, gpl: 8.5, metano: 5.5,
+      "ibrida-benzina": 5.0, "ibrida-diesel": 4.8,
+      "mild-benzina": 6.2, "mild-diesel": 5.0,
+      "plugin-benzina": 6.0, "plugin-diesel": 5.2,
+      elettrica: 18, idrogeno: 1.1
+    },
+    suv: {
+      benzina: 8.0, diesel: 6.5, gpl: 10.0, metano: 6.5,
+      "ibrida-benzina": 5.8, "ibrida-diesel": 5.8,
+      "mild-benzina": 7.3, "mild-diesel": 6.2,
+      "plugin-benzina": 7.0, "plugin-diesel": 6.0,
+      elettrica: 21, idrogeno: 1.2
+    },
+    large: {
+      benzina: 9.0, diesel: 7.0, gpl: 11.5, metano: 7.0,
+      "ibrida-benzina": 6.5, "ibrida-diesel": 6.2,
+      "mild-benzina": 8.2, "mild-diesel": 6.8,
+      "plugin-benzina": 7.5, "plugin-diesel": 6.5,
+      elettrica: 23, idrogeno: 1.3
+    }
+  };
+
+  return values[category]?.[type] ?? null;
+}
+
+/* Coefficiente indicativo in base al percorso */
+function getRouteMultiplier() {
+  const multipliers = {
+    city: 1.20,
+    highway: 1.12,
+    extraurban: 0.95,
+    superstrada: 1.05
+  };
+
+  return multipliers[route.value] ?? 1;
+}
+
+function getRouteName() {
+  const names = {
+    city: "Città",
+    highway: "Autostrada",
+    extraurban: "Extraurbana",
+    superstrada: "Superstrada"
+  };
+
+  return names[route.value] || "—";
+}
+
+function showError(message) {
+  const result = $("vehicleStatus");
+  result.textContent = message;
+  result.classList.remove("hidden");
+}
+
+function calculateAll() {
+  $("vehicleStatus").classList.add("hidden");
+  $("tripStatus").classList.add("hidden");
+
   const c = cfg[fuel.value];
   const capacity = parseItalianNumber(cap.value);
   const unitPrice = parseItalianNumber(price.value);
+  const km = parseItalianNumber($("km").value);
 
   if (!c) {
     showError("Seleziona il tipo di motore o energia.");
     return;
   }
 
+  if (!Number.isFinite(km) || km <= 0) {
+    showError("Inserisci i chilometri da percorrere.");
+    $("km").focus();
+    return;
+  }
+
+  if (!route.value) {
+    showError("Seleziona il tipo di percorso.");
+    route.focus();
+    return;
+  }
+
   if (!Number.isFinite(capacity) || capacity <= 0) {
     showError("Inserisci una capacità valida e maggiore di zero.");
+    cap.focus();
     return;
   }
 
   if (!levelChosen) {
     showError("Seleziona il livello attuale oppure sposta il cursore.");
+    levelSel.focus();
     return;
   }
 
   if (!Number.isFinite(unitPrice) || unitPrice <= 0) {
     showError("Inserisci un prezzo valido e maggiore di zero.");
+    price.focus();
     return;
   }
 
   const percentage = Number(range.value);
 
-  const missingQuantity =
-    capacity * (1 - percentage / 100);
+  /* CALCOLO DEL PIENO */
+  const missingQuantity = capacity * (1 - percentage / 100);
+  const fillCost = missingQuantity * unitPrice;
 
-  const cost = missingQuantity * unitPrice;
-
-  $("amount").textContent = cost.toLocaleString("it-IT", {
-    style: "currency",
-    currency: "EUR"
-  });
-
-  $("quantity").textContent =
-    formatNumber(missingQuantity) + " " + c.unit;
-
-  $("remaining").textContent =
-    formatNumber(missingQuantity) + " " + c.unit;
+  $("amount").textContent = money(fillCost);
+  $("quantity").textContent = formatNumber(missingQuantity) + " " + c.unit;
+  $("remaining").textContent = formatNumber(missingQuantity) + " " + c.unit;
 
   const brand = $("brand").value.trim();
   const model = $("model").value.trim();
-
-  const vehicleName = [brand, model]
-    .filter(Boolean)
-    .join(" ");
+  const vehicleName = [brand, model].filter(Boolean).join(" ");
 
   if (percentage === 100) {
-    $("resultText").textContent =
-      "Il serbatoio o la batteria risultano già pieni.";
+    $("resultText").textContent = "Il serbatoio o la batteria risultano già pieni.";
   } else {
     $("resultText").textContent =
       "Per arrivare al pieno" +
       (vehicleName ? " di " + vehicleName : "") +
-      " servono circa " +
-      formatNumber(missingQuantity) +
-      " " + c.unit +
-      " di " + c.name + ".";
+      " servono circa " + formatNumber(missingQuantity) +
+      " " + c.unit + " di " + c.name + ".";
+  }
+
+  /* CALCOLO DEL VIAGGIO */
+  const baseConsumption = getBaseConsumption();
+  const multiplier = getRouteMultiplier();
+
+  $("tripKm").textContent = formatNumber(km) + " km";
+  $("tripRoute").textContent = getRouteName();
+
+  if (baseConsumption === null) {
+    $("tripAmount").textContent = "Non disponibile";
+    $("tripConsumption").textContent = "—";
+    $("tripQuantity").textContent = "—";
+    $("tripStatus").textContent =
+      "Non è disponibile una stima automatica per questa alimentazione. Il costo del pieno è stato comunque calcolato.";
+    $("tripStatus").classList.remove("hidden");
+  } else {
+    const consumption = baseConsumption * multiplier;
+    const requiredQuantity = km / 100 * consumption;
+    const tripCost = requiredQuantity * unitPrice;
+
+    $("tripAmount").textContent = money(tripCost);
+    $("tripConsumption").textContent =
+      formatNumber(consumption) + " " + c.unit + "/100 km";
+    $("tripQuantity").textContent =
+      formatNumber(requiredQuantity) + " " + c.unit;
+
+    let note =
+      "Stima indicativa: il consumo reale può variare in base a traffico, velocità, stile di guida, clima, carico e condizioni del veicolo.";
+
+    if (fuel.value.startsWith("plugin-")) {
+      note += " Per le plug-in hybrid il risultato dipende anche dalla carica della batteria.";
+    }
+
+    $("tripStatus").textContent = note;
+    $("tripStatus").classList.remove("hidden");
   }
 
   $("vehicleStatus").classList.add("hidden");
-  $("errorMessage")?.remove();
-});
-
-function showError(message) {
-  const result = $("vehicleStatus");
-
-  result.textContent = message;
-  result.classList.remove("hidden");
 }
 
+$("calculate").addEventListener("click", calculateAll);
+
+/* Inizializzazione dei menu */
 function initializeSelect(select, placeholder) {
   select.selectedIndex = -1;
   select.value = "";
@@ -883,29 +981,14 @@ function initializeSelect(select, placeholder) {
   placeholder.classList.remove("hidden");
 }
 
-function clearAll() {
-  $("brand").value = "";
-  $("model").value = "";
-  $("year").value = "";
-  cap.value = "";
-  price.value = "";
-
-  initializeSelect(fuel, $("fuelPlaceholder"));
-  initializeSelect(levelSel, $("levelPlaceholder"));
-
-  levelChosen = false;
-  updateRangeDisplay(50);
-  $("levelValue").textContent = "—";
-
-  $("capacityLabel").textContent = "Capienza serbatoio (L)";
-  $("priceLabel").textContent = "Prezzo";
-  $("unit").value = "—";
-
-  resetResult();
-}
-
 initializeSelect(fuel, $("fuelPlaceholder"));
 initializeSelect(levelSel, $("levelPlaceholder"));
+initializeSelect(route, $("routePlaceholder"));
+
+route.addEventListener("change", () => {
+  updatePlaceholder(route, $("routePlaceholder"));
+  resetResult();
+});
 
 levelChosen = false;
 updateRangeDisplay(50);
@@ -913,6 +996,16 @@ $("levelValue").textContent = "—";
 
 updateFuel();
 
+/* Aggiornamento risultati quando cambiano i dati */
+[
+  "brand", "model", "year", "km", "route",
+  "capacity", "price"
+].forEach(id => {
+  $(id).addEventListener("input", resetResult);
+  $(id).addEventListener("change", resetResult);
+});
+
+/* Registrazione Service Worker */
 if ("serviceWorker" in navigator &&
     location.protocol.startsWith("http")) {
   window.addEventListener("load", () => {
